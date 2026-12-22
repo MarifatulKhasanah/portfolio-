@@ -10,14 +10,15 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --bg:#fbf8f6; --card:#ffffff; --ink:#1d1a1a; --muted:#6b6262; --line:#e9e1dd;
   --red:#c0152f; --red-dark:#8f0f23; --blush:#f4e4e2; --blush-2:#fbefed;
   --radius:16px; --shadow:0 1px 2px rgba(60,20,20,.05),0 8px 28px rgba(60,20,20,.06);
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Plus Jakarta Sans","DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -131,6 +132,88 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
 .lb.open{display:flex}
 .lb img{max-height:92vh;max-width:96vw;border-radius:10px;background:#fff}
 
+
+/* ---- type tweaks (friendlier) ---- */
+h1{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.brand{font-weight:800;letter-spacing:-.02em}
+.sec-head h2{font-weight:700;letter-spacing:-.025em}
+.project h3{font-weight:700;letter-spacing:-.015em;font-size:23px}
+.stat b,.metric b{font-weight:700;letter-spacing:-.02em}
+.lead{font-size:19.5px}
+
+/* ---- progress bar, nav active ---- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),#ff6b81);z-index:60;transition:width .08s linear}
+.nav ul a{position:relative;padding:4px 0;transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav ul a.active{color:var(--red)}
+.nav ul a.active::after{transform:scaleX(1)}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(60,20,20,.07)}
+
+/* ---- hero entrance ---- */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.2s}.hero .cta{animation-delay:.28s}.hero .stats{animation-delay:.36s}
+.portrait{animation:pop .9s cubic-bezier(.2,.7,.2,1) .15s both;will-change:transform}
+.portrait::before{transition:transform .5s}
+.portrait:hover::before{transform:translate(6px,6px)}
+
+/* ---- scroll reveal ---- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---- hover polish ---- */
+.project,.skill,.card,.metric{transition:box-shadow .25s,border-color .25s,background .25s}
+.project:hover{box-shadow:0 2px 4px rgba(60,20,20,.06),0 18px 44px rgba(192,21,47,.10);border-color:#e7c9cc}
+.skill:hover,.card:hover{border-color:#e7c9cc;box-shadow:var(--shadow)}
+.metric:hover{background:#fbe3e0}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .2s;cursor:default}
+.chip:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-2px)}
+.shot img{transition:transform .4s}
+.shot:hover img{transform:scale(1.035)}
+.links a{position:relative}
+.btn{position:relative;overflow:hidden;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+
+/* ---- ripple ---- */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+.btn.ghost .ripple,.fbtn .ripple{background:rgba(192,21,47,.22)}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* ---- project filters ---- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 28px}
+.fbtn{position:relative;overflow:hidden;font:inherit;font-size:14px;font-weight:600;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s}
+.fbtn:hover{border-color:var(--red);color:var(--red)}
+.fbtn.active{background:var(--red);border-color:var(--red);color:#fff}
+.project.hide{display:none}
+.project.pop{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+
+/* ---- toast + back to top ---- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgba(192,21,47,.35);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:.3s;z-index:40}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--red-dark)}
+
+/* ---- lightbox v2 ---- */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes zoomin{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.lb{flex-direction:column;gap:12px;cursor:default}
+.lb.open{animation:fade .25s both}
+.lb.open img{animation:zoomin .3s cubic-bezier(.2,.7,.2,1) both}
+.lb-cap{color:#fff;font-size:14px;opacity:.9;text-align:center;max-width:70ch}
+.lb-btn{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer;transition:background .2s}
+.lb-btn:hover{background:rgba(255,255,255,.3)}
+.lb img{max-width:calc(100vw - 150px)}
+.lb-close{top:18px;right:18px}.lb-prev{left:18px;top:50%;transform:translateY(-50%)}.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+@media (max-width:640px){.lb img{max-width:calc(100vw - 32px)}.lb-prev{left:8px;top:auto;bottom:18px;transform:none}.lb-next{right:8px;top:auto;bottom:18px;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .stats,.portrait{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .ripple{display:none}
+}
+
 @media (max-width:900px){
   .hero .wrap,.about,.cols{grid-template-columns:1fr}
   .portrait{max-width:300px;margin:0 auto;order:-1;justify-self:center}
@@ -144,11 +227,31 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
 }
 @media (max-width:520px){.g2{grid-template-columns:1fr}.project{padding:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* committees */
+.cmt{display:grid;gap:18px}
+.cmt .card{display:grid;grid-template-columns:230px 1fr;gap:10px 28px;align-items:start}
+.cmt .when{font-size:13px;color:var(--muted);margin-top:4px}
+.cmt .role{font-weight:600;color:var(--red-dark);font-size:14px;margin-top:10px}
+.cmt h3{font-size:19px;line-height:1.3}
+.cmt .org{font-size:14px;color:var(--muted);margin-top:2px}
+.cmt .body p{margin-top:10px;font-size:15.5px}
+.cmt .body .tag{margin-top:12px;margin-right:6px}
+.cmt .gallery{margin-top:16px}
+.shot.photo img{height:190px;object-fit:cover;padding:0}
+@media (max-width:760px){.cmt .card{grid-template-columns:1fr}}
+
+.g1{grid-template-columns:1fr}
+.g1 .shot.photo img{height:300px}
+.gallery.yep{margin:0 0 26px}
+.gallery.yep .shot.photo img{height:240px}
+@media (max-width:520px){.shot.photo img,.g1 .shot.photo img,.gallery.yep .shot.photo img{height:200px}}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top">Ma'rifatul<span>.</span></a>
     <nav aria-label="Main"><ul>
@@ -157,6 +260,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
       <li><a href="#projects">Projects</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#committees">Committees</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
   </div>
@@ -225,9 +329,15 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
 <section id="projects" class="alt">
   <div class="wrap">
     <div class="sec-head"><h2>Selected projects</h2><p>Each project has a public repository with notebooks, results, and a README. Click any image to enlarge.</p></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="fbtn active" data-f="all">All</button>
+      <button class="fbtn" data-f="ml">Machine learning</button>
+      <button class="fbtn" data-f="analytics">Analytics &amp; BI</button>
+      <button class="fbtn" data-f="web">Web</button>
+    </div>
 
     <!-- 1 -->
-    <article class="project">
+    <article class="project" data-cat="ml">
       <div class="top"><h3>LSTM vs BiLSTM for imbalanced e-commerce reviews</h3><span class="tag">Published thesis</span></div>
       <div class="sub">Tokopedia reviews · NLP · Undergraduate thesis, accepted at JoSCEx (Sinta 2)</div>
       <div class="cols">
@@ -262,7 +372,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
     </article>
 
     <!-- 2 -->
-    <article class="project">
+    <article class="project" data-cat="ml analytics">
       <div class="top"><h3>Sales performance and profitability prediction</h3><span class="tag soft">Analytics + ML</span></div>
       <div class="sub">Sample Superstore · 9,977 transactions · Python</div>
       <div class="cols">
@@ -296,7 +406,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
     </article>
 
     <!-- 3 -->
-    <article class="project">
+    <article class="project" data-cat="analytics">
       <div class="top"><h3>Interactive sales dashboard in Power BI</h3><span class="tag soft">Business intelligence</span></div>
       <div class="sub">Sales data 2020 to 2022 · Course project, Data Visualization</div>
       <div class="cols">
@@ -320,7 +430,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
     </article>
 
     <!-- 4 -->
-    <article class="project">
+    <article class="project" data-cat="ml">
       <div class="top"><h3>Heart disease risk prediction with CRISP-DM</h3><span class="tag soft">BNSP certification project</span></div>
       <div class="sub">UCI Heart Disease · 270 patients, 13 clinical features · Streamlit app</div>
       <div class="cols">
@@ -352,7 +462,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
     </article>
 
     <!-- 5 -->
-    <article class="project">
+    <article class="project" data-cat="web">
       <div class="top"><h3>Digital guest book for BNNK Banyumas</h3><span class="tag soft">Web development</span></div>
       <div class="sub">Internship project · July to August 2024 · Design Thinking</div>
       <div class="cols">
@@ -389,11 +499,40 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
   <div class="wrap">
     <div class="sec-head"><h2>Experience</h2></div>
     <ul class="timeline">
-      <li><b>Social Media &amp; Content Strategist (Freelance), Toko Kembar Listrik</b><span class="meta">September 2026 to present · Kolaka, Southeast Sulawesi</span><p>Designed a multi-platform content strategy (Instagram, TikTok, Facebook) and an editorial calendar for the launch of a new store branch.</p></li>
+      <li><b>Social Media &amp; Content Strategist (Freelance), Toko Kembar Listrik</b><span class="meta">September 2026 to present · Kolaka, Southeast Sulawesi</span><p>Designed and executed a multi-platform content strategy (Instagram, TikTok, Facebook) for the launch of a new store branch, including a content pillar strategy and an editorial calendar for post-launch sustainability.</p></li>
       <li><b>Web Development Intern, National Narcotics Agency (BNN) Banyumas</b><span class="meta">July to August 2024</span><p>Supported document digitization and designed a digital guest logging system as the final project, using Design Thinking.</p></li>
       <li><b>Young Executive Program (Internship Staff), BEM KEMA Telkom University Purwokerto</b><span class="meta">2023</span><p>Six-month student organization program, completed with an "Excellent" distinction.</p></li>
       <li><b>IT Support Intern, PT Intersolusi Cipta Softindo</b><span class="meta">December 2019 to March 2020 · Yogyakarta</span><p>Gathered user requirements, created video tutorials, and tested the HiDok application before release.</p></li>
     </ul>
+  </div>
+</section>
+
+<section id="committees">
+  <div class="wrap">
+    <div class="sec-head"><h2>Committees &amp; event organizing</h2><p>Campus event committees I joined in 2023. Three were organized by BEM KEMA, where I also completed the Young Executive Program, a six-month program that trains student organization staff through campus event committees.</p></div>
+    <div class="gallery g2 yep"><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-yep-1.webp" alt="Young Executive Program participants in red and black jackets under the Makrab Eksekutif Muda banner"><figcaption>Young Executive Program, BEM KEMA, 2023</figcaption></figure><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-yep-2.webp" alt="Young Executive Program group on the lawn in front of the Makrab Eksekutif Muda banner"><figcaption>Makrab Eksekutif Muda</figcaption></figure></div>
+    <div class="cmt">
+      <article class="card" id="cmt-ramadan">
+        <div class="who"><h3>Ramadan Festival</h3><div class="org">BEM KEMA, ITTP (now Telkom University Purwokerto)</div><div class="when">March 2023</div><div class="role">Events division staff</div></div>
+        <div class="body"><p>Built the event program and rundown, coordinated with other divisions on equipment and event needs, coordinated the tenants, and served as field coordinator while the event was running.</p><div class="gallery g3"><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-ramadan-1.webp" alt="Group photo of participants and committee seated on a basketball court under a Festival Ramadhan banner"><figcaption>Ramadan Festival, March 2023</figcaption></figure><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-ramadan-2.webp" alt="People gathered in the sports hall during the Ramadan Festival"><figcaption>On the event floor</figcaption></figure><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-ramadan-3.webp" alt="Four people posing together at the Ramadan Festival"><figcaption>At the Ramadan Festival</figcaption></figure></div></div>
+      </article>
+      <article class="card" id="cmt-wisuda">
+        <div class="who"><h3>Graduation Ceremony XVII</h3><div class="org">Diploma and bachelor's graduates, ITTP</div><div class="when">July 2023</div><div class="role">Committee support</div></div>
+        <div class="body"><p>Supported the lecturer committee in coordinating graduates and invited guests so the ceremony ran smoothly and with dignity.</p><div class="gallery g1"><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-wisuda-1.webp" alt="Group posing on stage in front of the Dies Natalis XXI and Wisuda XVII backdrop"><figcaption>Graduation Ceremony XVII, July 2023</figcaption></figure></div></div>
+      </article>
+      <article class="card" id="cmt-todays">
+        <div class="who"><h3>TODAYS (Telkom Orientation Days)</h3><div class="org">Institution-level orientation event</div><div class="when">2023</div><div class="role">Events division staff</div></div>
+        <div class="body"><p>Wrote the rundown, coordinated between divisions, drafted the concept and sequence of activities, and made sure each segment ran well.</p><span class="tag soft">1,275 new students</span><div class="gallery g1"><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-todays-1.webp" alt="Large group of TODAYS committee members and participants seated together"><figcaption>TODAYS 2023</figcaption></figure></div></div>
+      </article>
+      <article class="card" id="cmt-format">
+        <div class="who"><h3>FORMAT (Student Sports Festival)</h3><div class="org">BEM KEMA, ITTP</div><div class="when">October to November 2023</div><div class="role">Public relations division staff</div></div>
+        <div class="body"><p>Kept communication flowing with the student associations (HIMA) about event information and helped spread the word about the event. During the event, acted as the link between the committee and invited guests, spectators, and participants, giving information and helping with their communication needs.</p><div class="gallery g2"><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-format-1.webp" alt="Group photo in front of the FORMAT Festival Olahraga Mahasiswa banner in a sports hall"><figcaption>FORMAT, October to November 2023</figcaption></figure><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-format-2.webp" alt="FORMAT briefing for student association representatives in a classroom, with a presentation on the projector"><figcaption>FORMAT briefing with HIMA representatives</figcaption></figure></div></div>
+      </article>
+      <article class="card" id="cmt-diskusi">
+        <div class="who"><h3>Public Discussion: Threats to Journalistic Independence</h3><div class="org">BEM KEMA, ITTP</div><div class="when">October 2023</div><div class="role">Coordinator, consumption and fundraising (danus) division</div></div>
+        <div class="body"><p>Coordinated food and drink needs for the discussion and ran fundraising with the division members. Started and coordinated a 14-day consignment food sale at the campus and vocational school canteens, from product handling to tracking sales.</p><span class="tag soft">Rp240,000 net profit</span><span class="tag soft">Added to the event budget</span><div class="gallery g2"><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-diskusi-1.webp" alt="People in red jackets posing in the hall"><figcaption>Public Discussion, October 2023</figcaption></figure><figure class="shot photo"><img loading="lazy" src="assets/img/cmt-diskusi-2.webp" alt="Close-up group photo in front of the BEM KEMA banner"><figcaption>Public Discussion, BEM KEMA</figcaption></figure></div></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -404,22 +543,123 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;font-si
       <a class="btn primary" href="mailto:marifatulkhasanah019@gmail.com">marifatulkhasanah019@gmail.com</a>
       <a class="btn ghost" href="https://linkedin.com/in/marifatul-khasanah" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/MarifatulKhasanah" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
     </div>
   </div>
 </section>
 </main>
 
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status"></div>
 <footer><div class="wrap">© 2026 Ma'rifatul Khasanah</div></footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><img id="lbimg" alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-btn lb-close" id="lbclose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbprev" aria-label="Previous image">‹</button>
+  <img id="lbimg" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+  <button class="lb-btn lb-next" id="lbnext" aria-label="Next image">›</button>
+</div>
 <script>
 (function(){
-  var lb=document.getElementById('lb'), im=document.getElementById('lbimg');
-  document.querySelectorAll('.shot img').forEach(function(i){
-    i.addEventListener('click',function(){im.src=i.src;im.alt=i.alt;lb.classList.add('open');});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(q,c){return (c||document).querySelector(q)}, $$=function(q,c){return Array.prototype.slice.call((c||document).querySelectorAll(q))};
+
+  /* scroll progress, nav shadow, back-to-top, light parallax */
+  var bar=$('#progress'), nav=$('#nav'), top=$('#totop'), portrait=$('.portrait');
+  function onScroll(){
+    var y=window.scrollY||0, h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?y/h*100:0)+'%';
+    nav.classList.toggle('scrolled',y>8);
+    top.classList.toggle('show',y>700);
+    if(portrait&&!reduce&&y<900&&window.innerWidth>900) portrait.style.transform='translateY('+(y*0.06)+'px)';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+  /* scroll reveal */
+  var targets=$$('.sec-head,.skill,.project,.card,.timeline li,.about>*,.contact .cta,.filters');
+  targets.forEach(function(el){
+    el.classList.add('reveal');
+    var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
+    el.style.setProperty('--d',Math.min(sibs,5)*0.08+'s');
   });
-  lb.addEventListener('click',function(){lb.classList.remove('open');});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+  targets.forEach(function(el){ io?io.observe(el):el.classList.add('in'); });
+
+  /* count-up numbers */
+  function fmt(v,dec,sep){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:sep});}
+  var nums=$$('.stat b,.metric b').filter(function(b){return /^[\d,]*\.?\d+%?$/.test(b.textContent.trim());});
+  var cio=('IntersectionObserver' in window&&!reduce)?new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var el=e.target, txt=el.dataset.final, pct=txt.slice(-1)==='%', raw=txt.replace(/[%,]/g,''),
+          dec=(raw.split('.')[1]||'').length, sep=txt.indexOf(',')>-1, end=parseFloat(raw), t0=null, dur=1300;
+      function step(t){ if(!t0)t0=t; var k=Math.min((t-t0)/dur,1), v=end*(1-Math.pow(1-k,3));
+        el.textContent=fmt(v,dec,sep)+(pct?'%':''); if(k<1)requestAnimationFrame(step); else el.textContent=txt; }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.6}):null;
+  nums.forEach(function(b){ b.dataset.final=b.textContent.trim(); if(cio) cio.observe(b); });
+
+  /* scrollspy */
+  var links=$$('.nav ul a'), secs=links.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)}); } });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(sx){so.observe(sx)});
+  }
+
+  /* ripple on buttons */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.btn,.fbtn'); if(!b||reduce) return;
+    var r=b.getBoundingClientRect(), d=Math.max(r.width,r.height), s=document.createElement('span');
+    s.className='ripple'; s.style.width=s.style.height=d+'px';
+    s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
+    b.appendChild(s); setTimeout(function(){s.remove()},650);
+  });
+
+  /* project filter */
+  var fb=$$('.fbtn'), projects=$$('.project');
+  fb.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      fb.forEach(function(x){x.classList.remove('active')}); btn.classList.add('active');
+      var f=btn.dataset.f;
+      projects.forEach(function(p){
+        var show=f==='all'||(p.dataset.cat||'').split(' ').indexOf(f)>-1;
+        p.classList.toggle('hide',!show);
+        if(show){ p.classList.add('in'); p.classList.remove('pop'); void p.offsetWidth; if(!reduce)p.classList.add('pop'); }
+      });
+    });
+  });
+
+  /* copy email + toast */
+  var toast=$('#toast'), tt;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2200);}
+  $('#copy').addEventListener('click',function(){
+    var email='marifatulkhasanah019@gmail.com';
+    function fallback(){var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{document.execCommand('copy');say('Email copied');}catch(x){say(email);}t.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(function(){say('Email copied')},fallback);}else fallback();
+  });
+
+  /* lightbox with prev/next */
+  var lb=$('#lb'), im=$('#lbimg'), cap=$('#lbcap'), shots=$$('.shot'), cur=0;
+  function show(i){ cur=(i+shots.length)%shots.length; var img=$('img',shots[cur]), c=$('figcaption',shots[cur]);
+    im.src=img.currentSrc||img.src; im.alt=img.alt; cap.textContent=c?c.textContent:''; }
+  function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  shots.forEach(function(sh,i){sh.addEventListener('click',function(){open(i)});});
+  $('#lbclose').addEventListener('click',close);
+  $('#lbprev').addEventListener('click',function(e){e.stopPropagation();show(cur-1)});
+  $('#lbnext').addEventListener('click',function(e){e.stopPropagation();show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1);
+  });
 })();
 </script>
 </body>
